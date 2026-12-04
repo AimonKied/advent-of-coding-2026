@@ -18,4 +18,18 @@ while sum(dict_colors.values()) > 0:
         dict_colors[colors[current]] -= 1
     current = (current - 1) % len(colors)
 
-print(list_colors)
+current = 0
+total = 0
+
+for color in list_colors:
+    target = colors.index(color)
+    steps = (target - current) % len(colors)
+
+    if steps == 0:
+        steps = 6
+
+
+    total += steps
+    current = target
+
+print(total)
