@@ -9,5 +9,13 @@ dict_colors = {}
 for color in colors:
     dict_colors[color] = program.count(color)
 
+list_colors = []
+current = 0
 
-print(dict_colors)
+while sum(dict_colors.values()) > 0:
+    while dict_colors[colors[current]] > 0:
+        list_colors.append(colors[current])
+        dict_colors[colors[current]] -= 1
+    current = (current - 1) % len(colors)
+
+print(list_colors)
